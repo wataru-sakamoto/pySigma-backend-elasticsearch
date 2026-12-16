@@ -14,12 +14,12 @@ name: Release to PyPI
 # Repository-specific checks (e.g. black, service containers) belong in the build job.
 
 on:
+  workflow_dispatch:
   release:
     types: [published]
   push:
     tags:
       - v*.*.*
-  workflow_dispatch:
 
 permissions:
   contents: read
