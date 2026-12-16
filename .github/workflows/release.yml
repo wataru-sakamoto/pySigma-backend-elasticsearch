@@ -19,6 +19,7 @@ on:
   push:
     tags:
       - v*.*.*
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -41,6 +42,16 @@ jobs:
           [ "$(poetry version -s)" == "${GITHUB_REF#refs/tags/v}" ]
       - name: Install dependencies
         run: poetry install
+      - name: Install security tools
+        run: |
+          pipx install bandit
+          pipx install pip-audit
+      - name: Run bandit
+        run: |
+          bandit -r .
+      - name: run pip-audit
+        run: |
+          pip-audit
       - uses: ankane/setup-elasticsearch@v1
       - name: Run tests
         run: poetry run pytest
