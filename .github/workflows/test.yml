@@ -33,7 +33,7 @@ jobs:
       - name: Install security tools
         run: pipx install bandit
       - name: Run bandit
-        run: bandit -r . -x ./tests -ll
+        run: bandit -r . -x ./tests
       - name: Run tests
         run: poetry run pytest --cov=sigma --cov-report term --cov-report xml:cov.xml -vv
       - name: Store coverage for badge
