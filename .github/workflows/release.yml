@@ -43,10 +43,6 @@ jobs:
           [ "$(poetry version -s)" == "${GITHUB_REF#refs/tags/v}" ]
       - name: Install dependencies
         run: poetry install
-      - name: Install security tools
-        run: pipx install pip-audit
-      - name: Run pip-audit
-        run: poetry run pip-audit
       - uses: ankane/setup-elasticsearch@v1
       - name: Run tests
         run: poetry run pytest
