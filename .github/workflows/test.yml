@@ -18,6 +18,10 @@ jobs:
         python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
     runs-on: ${{ matrix.os }}
     steps:
+      - name: Install security tools
+        run: pipx install bandit
+      - name: Run bandit
+        run: bandit -r . -x ./tests -ll
       - uses: ankane/setup-elasticsearch@v1
         if: ${{ matrix.os == 'ubuntu-latest' }}
       - uses: actions/checkout@v7
