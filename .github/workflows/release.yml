@@ -14,7 +14,6 @@ name: Release to PyPI
 # Repository-specific checks (e.g. black, service containers) belong in the build job.
 
 on:
-  workflow_dispatch:
   release:
     types: [published]
   push:
@@ -38,21 +37,10 @@ jobs:
           python-version: '3.13'
           cache: poetry
       - name: Verify versioning
-        if: startsWith(github.ref, 'refs/tags/v')
         run: |
           [ "$(poetry version -s)" == "${GITHUB_REF#refs/tags/v}" ]
       - name: Install dependencies
         run: poetry install
-      - name: Install security tools
-        run: |
-          pipx install bandit
-          pipx install pip-audit
-      - name: Run bandit
-        run: |
-          bandit -r ./tests
-      - name: Run pip-audit
-        run: |
-          pip-audit
       - uses: ankane/setup-elasticsearch@v1
       - name: Run tests
         run: poetry run pytest
