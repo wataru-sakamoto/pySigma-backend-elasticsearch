@@ -49,7 +49,7 @@ jobs:
           pipx install pip-audit
       - name: Run bandit
         run: |
-          bandit -r ./tests
+          bandit -r . -x ./tests
       - name: Run pip-audit
         run: |
           pip-audit
